@@ -11,9 +11,9 @@
 
 ## 预览
 
-| 欢迎 | 食材识别 | 历史记录 |
-|------|----------|----------|
-| ![welcome](docs/images/chef-welcome.png) | ![scan](docs/images/chef-ingredient-scan.png) | ![history](docs/images/chef-history-view.png) |
+| 初始界面  | 食材识别 | 历史记录 |
+|-------|----------|----------|
+| ![welcome](docs/images/chief-welcome.png) | ![scan](docs/images/chief-ingredient-scan.png) | ![history](docs/images/chief-history-view.png) |
 
 ---
 
