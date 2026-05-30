@@ -1,8 +1,7 @@
 from fastapi import APIRouter
-from app.models.schemas import ChatRequest
 from fastapi.responses import StreamingResponse
-from app.agents.personal_chief import search_recipes, get_messages, clear_messages
-
+from app.models.schemas import ChatRequest
+from app.agents.personal_chief import search_recipes, get_messages, clear_messages, list_threads
 
 router = APIRouter()
 
@@ -28,8 +27,6 @@ async def clear_chat_messages(thread_id: str):
     """清空历史消息"""
     clear_messages(thread_id)
     return {"success": True}
-
-from app.agents.personal_chief import list_threads
 
 
 @router.get("/chat/threads")
