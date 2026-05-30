@@ -1,0 +1,41 @@
+# ========== 敏感信息 ==========
+.env
+
+# ========== Python ==========
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+eggs/
+
+# ========== IDE ==========
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ========== 数据库 ==========
+*.db
+*.db-shm
+*.db-wal
+app/db/
+db/
+resouces/
+
+# ========== 运行时 ==========
+debug.log
+*.log
+.langgraph_api/
+
+# ========== Jupyter ==========
+.ipynb_checkpoints/
+
+# ========== 前端 ==========
+frontend/node_modules/
+
+# ========== 操作系统 ==========
+.DS_Store
+Thumbs.db
