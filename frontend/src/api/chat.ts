@@ -4,12 +4,34 @@ export interface ChatMessage {
   imageUrl?: string;
 }
 
-// SSE streaming chat
-export async function* streamChat(
+// ==================== SSE 事件类型（与后端对齐） ====================
+export interface SSEProgressEvent {
+  stage: string;       // preprocess | perception | research | curation
+  message: string;     // 人类可读的阶段描述
+  progress: number;    // 0-100 进度百分比
+  detail?: string;     // 可选：阶段产出的摘要（如食材清单前200字）
+}
+
+export interface SSEDoneEvent {
+  elapsed_sec: number;
+  message: string;
+}
+
+/** SSE 事件回调集合 */
+export type SSEEventHandler = {
+  onProgress?: (event: SSEProgressEvent) => void;
+  onContent?: (text: string) => void;
+  onError?: (message: string) => void;
+  onDone?: (event: SSEDoneEvent) => void;
+};
+
+// ==================== SSE 流式对话（W3C Server-Sent Events 标准协议解析） ====================
+export async function streamChat(
   message: string,
   imageUrl: string,
-  threadId: string
-): AsyncGenerator<string> {
+  threadId: string,
+  handlers: SSEEventHandler
+): Promise<void> {
   const response = await fetch("/api/v1/chat/stream", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -35,13 +57,54 @@ export async function* streamChat(
     if (done) break;
 
     buffer += decoder.decode(value, { stream: true });
-    // Yield accumulated text in chunks
-    while (buffer.length > 100) {
-      yield buffer.slice(0, 100);
-      buffer = buffer.slice(100);
+
+    // 按 SSE 协议解析：每条消息以 \n\n 分隔
+    const parts = buffer.split("\n\n");
+    // 最后一段可能不完整，保留到下次处理
+    buffer = parts.pop() || "";
+
+    for (const part of parts) {
+      if (!part.trim()) continue;
+
+      const eventType = extractSSEField(part, "event");
+      const data = extractSSEField(part, "data");
+      if (!data) continue;
+
+      try {
+        const payload = JSON.parse(data);
+
+        switch (eventType) {
+          case "progress":
+            handlers.onProgress?.(payload as SSEProgressEvent);
+            break;
+          case "content":
+            handlers.onContent?.(payload as string);
+            break;
+          case "error":
+            handlers.onError?.(payload.message || "未知错误");
+            break;
+          case "done":
+            handlers.onDone?.(payload as SSEDoneEvent);
+            break;
+          default:
+            // 兼容旧格式：无 event 类型的纯文本直接当 content
+            if (typeof payload === "string") {
+              handlers.onContent?.(payload);
+            }
+        }
+      } catch {
+        // 非 JSON 数据 → 当作纯文本内容处理
+        handlers.onContent?.(data);
+      }
     }
   }
-  if (buffer) yield buffer;
+}
+
+/** 从 SSE 分块中提取字段值（event: xxx 或 data: xxx） */
+function extractSSEField(chunk: string, field: string): string {
+  const regex = new RegExp(`^${field}:\\s?(.*)$`, "m");
+  const match = chunk.match(regex);
+  return match ? match[1].trim() : "";
 }
 
 // Get chat history

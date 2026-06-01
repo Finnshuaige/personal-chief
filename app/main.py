@@ -1,4 +1,5 @@
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
@@ -6,15 +7,28 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import chat
 from app.api.v1 import oss
-from app.common.logger import setup_logging
+from app.common.logger import setup_logging, logger
+from app.common.resources import resources
 
 # 初始化日志配置
 setup_logging()
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """FastAPI 生命周期管理：启动时初始化单例资源，关闭时优雅释放"""
+    resources.init()
+    logger.info("🍳 私厨助手已上线！")
+    yield
+    resources.shutdown()
+    logger.info("👋 私厨助手已下线")
+
+
 app = FastAPI(
     title="Personal Chief API",
-    description="私厨",
-    version="0.1.0"
+    description="基于 LangGraph 多 Agent 架构的智能食谱推荐系统",
+    version="1.0.0",
+    lifespan=lifespan,
 )
 
 # 1. 配置跨域资源共享 (CORS)

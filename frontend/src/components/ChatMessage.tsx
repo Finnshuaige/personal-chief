@@ -6,29 +6,27 @@ export default function ChatMessage({ msg }: { msg: ChatMsg }) {
   const isUser = msg.role === "user";
 
   return (
-    <div className={`flex gap-3 mb-4 ${isUser ? "flex-row-reverse" : ""}`}>
-      {/* Avatar */}
+    <div className={`flex gap-3 mb-5 ${isUser ? "flex-row-reverse" : ""}`}>
       <div
-        className={`w-10 h-10 rounded-full flex items-center justify-center text-lg shrink-0 ${
-          isUser ? "bg-chef-500" : "bg-white shadow"
+        className={`w-9 h-9 rounded-full flex items-center justify-center text-base shrink-0 ${
+          isUser ? "bg-chef-500 text-white" : "bg-white shadow-sm border"
         }`}
       >
         {isUser ? "🙋" : "👨‍🍳"}
       </div>
 
-      {/* Content */}
       <div
-        className={`max-w-[80%] rounded-2xl px-4 py-3 ${
+        className={`max-w-[78%] rounded-2xl px-5 py-3.5 text-[0.9375rem] leading-relaxed ${
           isUser
-            ? "bg-chef-500 text-white"
-            : "bg-white shadow border border-orange-100 prose"
+            ? "bg-chef-500 text-white shadow-sm"
+            : "bg-white shadow-sm border border-chef-100 prose"
         }`}
       >
         {msg.imageUrl && (
           <img
             src={msg.imageUrl}
             alt="上传的食材"
-            className="max-w-[200px] rounded-lg mb-2"
+            className="max-w-[180px] rounded-lg mb-2"
           />
         )}
         {isUser ? (

@@ -49,7 +49,7 @@ export default function ChatInput({ onSend, disabled }: Props) {
           onKeyDown={handleKeyDown}
           placeholder="输入食材名称或清单，我会为您推荐菜谱..."
           rows={1}
-          className="flex-1 resize-none rounded-xl border border-amber-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-chef-500 focus:border-transparent text-sm"
+          className="flex-1 resize-none rounded-xl border border-chef-200 px-4 py-3 text-[0.9375rem] focus:outline-none focus:ring-2 focus:ring-chef-400 focus:border-transparent leading-relaxed"
           disabled={disabled}
         />
         <button

@@ -57,8 +57,8 @@ export default function App() {
             </button>
             <span className="text-2xl">👨‍🍳</span>
             <div>
-              <h1 className="text-lg font-bold text-gray-800">私厨助手</h1>
-              <p className="text-xs text-gray-500">
+              <h1 className="text-base font-semibold text-gray-700">私厨助手</h1>
+              <p className="text-[0.6875rem] text-gray-400 tracking-wide">
                 上传食材图片或输入清单，智能推荐菜谱
               </p>
             </div>

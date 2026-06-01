@@ -1,0 +1,27 @@
+{
+  "name": "personal_chief",
+  "version": "1.0.0",
+  "description": "上传食材图片或输入清单，AI 自动识别、搜菜、评分、出菜谱。",
+  "main": "generate_resume_doc.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Finnshuaige/personal-chief.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Finnshuaige/personal-chief/issues"
+  },
+  "homepage": "https://github.com/Finnshuaige/personal-chief#readme",
+  "dependencies": {
+    "docx": "^9.7.1"
+  }
+}

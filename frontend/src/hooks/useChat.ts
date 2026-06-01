@@ -121,21 +121,37 @@ export function useChat() {
       try {
         setMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
-        for await (const chunk of streamChat(
+        await streamChat(
           text || "请帮我识别图片中的食材并推荐菜谱",
           imageUrl,
-          threadIdRef.current
-        )) {
-          assistantContent += chunk;
-          setMessages((prev) => {
-            const updated = [...prev];
-            updated[updated.length - 1] = {
-              ...updated[updated.length - 1],
-              content: assistantContent,
-            };
-            return updated;
-          });
-        }
+          threadIdRef.current,
+          {
+            onProgress: (event) => {
+              // 阶段进度回调 — 可用于驱动进度条 UI
+              console.log(
+                `[${event.stage}] ${event.message} (${event.progress}%)`
+              );
+            },
+            onContent: (text) => {
+              // 内容逐段追加 — 驱动对话气泡实时渲染
+              assistantContent += text;
+              setMessages((prev) => {
+                const updated = [...prev];
+                updated[updated.length - 1] = {
+                  ...updated[updated.length - 1],
+                  content: assistantContent,
+                };
+                return updated;
+              });
+            },
+            onError: (msg) => {
+              setError(msg);
+            },
+            onDone: (event) => {
+              console.log(`✅ 完成，耗时 ${event.elapsed_sec}s`);
+            },
+          }
+        );
 
         // Refresh thread list after successful response
         refreshThreads();

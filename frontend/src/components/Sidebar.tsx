@@ -38,7 +38,7 @@ export default function Sidebar({
         {/* 顶部区域 */}
         <div className="px-4 pt-5 pb-3 border-b border-gray-100">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-bold text-gray-800">历史记录</h2>
+            <h2 className="text-base font-semibold text-gray-700">历史记录</h2>
             <button
               onClick={onToggle}
               className="text-gray-400 hover:text-gray-600 transition-colors p-1"
